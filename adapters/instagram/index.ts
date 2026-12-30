@@ -55,6 +55,7 @@ function isLike(el: Element, r: DOMRect): boolean {
 
 const adapter: SiteAdapter = {
   id: 'instagram',
+  suggests: 'instagram-runner',
 
   matches: (url) => /(^|\.)instagram\.com$/.test(url.hostname),
 

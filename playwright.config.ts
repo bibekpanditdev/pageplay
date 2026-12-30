@@ -1,6 +1,6 @@
 import { defineConfig } from '@playwright/test';
 
-export const PORT = 5199;
+export const PORT = 5198;
 
 export default defineConfig({
   testDir: 'e2e',
@@ -15,8 +15,9 @@ export default defineConfig({
     launchOptions: { args: ['--autoplay-policy=no-user-gesture-required'] },
   },
   webServer: {
-    command: `npx vite --host 127.0.0.1 --port ${PORT} --strictPort`,
+    // The lock would refuse to start next to an open `npm run dev`. This server has its own cache.
+    command: `npx vite --bypass-lock --host 127.0.0.1 --port ${PORT} --strictPort`,
     url: `http://127.0.0.1:${PORT}/fixtures/article.html`,
-    reuseExistingServer: !process.env.CI,
+    env: { E2E: '1' },
   },
 });

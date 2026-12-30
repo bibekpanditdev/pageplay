@@ -73,5 +73,12 @@ export function fakeCanvas(): CanvasRenderingContext2D {
     get: (_target, key) => (key === Symbol.toPrimitive ? () => 0 : nothing),
     set: () => true,
   });
+  // Sprites and outlines are prepared with these, and Node has neither.
+  const globals = globalThis as Record<string, unknown>;
+  globals.document ??= { createElement: () => ({ getContext: () => nothing }) };
+  globals.Path2D ??= class {
+    moveTo() {}
+    lineTo() {}
+  };
   return nothing as CanvasRenderingContext2D;
 }

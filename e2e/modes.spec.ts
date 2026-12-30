@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { type Frame, expect, test } from '@playwright/test';
 import { play } from './playground';
 
 test('Coin Rush: collecting every coin ends the level and saves the best time', async ({ page }) => {
@@ -38,4 +38,60 @@ test('YouTube Boss: hears the beat, and the video plays on after quitting', asyn
   const before = await video();
   expect(before.live).toBe(true);
   await expect.poll(async () => (await video()).time).toBeGreaterThan(before.time);
+});
+
+/** The page as the site sees it, without the playground's own script tag and marker. */
+const pageHtml = (frame: Frame) =>
+  frame.evaluate(() => document.head.outerHTML + document.body.outerHTML + scrollX + ',' + scrollY);
+
+test('Destroyer: breaks the whole page, repairs it and never changes an element', async ({ page }) => {
+  const frame = await play(page, 'article', 'destroyer');
+  const before = await pageHtml(frame);
+  await frame.evaluate(() => {
+    const world = window.session.world!;
+    for (const e of [...world.entities]) world.damage(e, 99, e.x, e.y);
+  });
+  expect(await frame.evaluate(() => window.session.world!.debris.count)).toBeGreaterThan(50);
+  await frame.waitForFunction(() => window.session.state === 'result');
+  expect(await frame.evaluate(() => window.session.world!.debris.count)).toBe(0);
+  expect(await pageHtml(frame)).toBe(before);
+});
+
+test('Instagram Runner: hearts are collected, no like button is ever pressed', async ({ page }) => {
+  const frame = await play(page, 'instagram', 'instagram-runner');
+  const before = await pageHtml(frame);
+  await frame.waitForFunction(() => {
+    const world = window.session.world!;
+    const heart = world.entities.find((e) => e.role === 'like' && !e.gone);
+    if (heart) Object.assign(world.player, { x: heart.x, y: heart.y, vy: 0 });
+    return world.score > 300;
+  });
+  await page.mouse.click(700, 400);
+  await page.keyboard.press('Escape');
+  await expect(frame.locator('html')).toHaveAttribute('data-stopped', '');
+  expect(await frame.evaluate(() => (window as unknown as { pressed: number }).pressed)).toBe(0);
+  expect(await pageHtml(frame)).toBe(before);
+});
+
+test('Floor is Lava: scrolls down to start and back up at the end', async ({ page }) => {
+  const frame = await play(page, 'article', 'floor-is-lava');
+  expect(await frame.evaluate(() => scrollY)).toBeGreaterThan(100);
+  await frame.waitForFunction(() => {
+    const { world, state } = window.session;
+    if (world!.status === 'playing') world!.player.launch(600);
+    return state === 'result' && world!.status === 'won';
+  });
+  await page.keyboard.press('Escape');
+  await expect.poll(() => frame.evaluate(() => scrollY)).toBe(0);
+});
+
+test('a mode that crashes takes the overlay with it', async ({ page }) => {
+  const frame = await play(page, 'article', 'coin-rush');
+  await frame.evaluate(() => {
+    window.session.world!.step = () => {
+      throw new Error('broken on purpose');
+    };
+  });
+  await expect(frame.locator('html')).toHaveAttribute('data-stopped', '');
+  await expect(frame.locator('[popover]')).toHaveCount(0);
 });
