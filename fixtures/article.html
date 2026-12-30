@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="theme-color" content="#1f7a5c" />
+    <title>The Moss Report</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f7a5c'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23f2e9d0'/%3E%3C/svg%3E"
+    />
+    <style>
+      /* Hostile page rules on purpose: none of them may reach the overlay. */
+      div {
+        box-sizing: content-box;
+      }
+      canvas {
+        display: none !important;
+        width: 10px !important;
+      }
+      button {
+        font-family: serif;
+      }
+      body {
+        margin: 0;
+        font:
+          17px/1.55 Georgia,
+          serif;
+        color: #22312b;
+        background: #f6f4ec;
+      }
+      header {
+        display: flex;
+        gap: 24px;
+        align-items: center;
+        padding: 14px 32px;
+        background: #1f7a5c;
+        color: #fff;
+      }
+      header a {
+        color: #fff;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 1fr 300px;
+        gap: 40px;
+        max-width: 1080px;
+        margin: 24px auto;
+        padding: 0 24px;
+      }
+      a {
+        color: #1f7a5c;
+      }
+      .card {
+        background: #fff;
+        border: 1px solid #d9d4c2;
+        border-radius: 10px;
+        padding: 14px;
+        margin-bottom: 26px;
+      }
+      .card img {
+        width: 100%;
+        display: block;
+      }
+      button {
+        background: #e07a3f;
+        color: #fff;
+        border: 0;
+        border-radius: 8px;
+        padding: 10px 18px;
+      }
+      input {
+        padding: 8px;
+      }
+      h1 {
+        font-size: 38px;
+        line-height: 1.15;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>The Moss Report</strong>
+      <a href="#news">News</a> <a href="#field">Field notes</a> <a href="#about">About</a>
+      <input id="search" placeholder="Search" aria-label="Search" />
+      <button id="subscribe">Subscribe</button>
+    </header>
+    <main>
+      <div>
+        <h1>A garden wall is a slow city</h1>
+        <p>
+          Moss has no roots. It holds on with threads and drinks through its leaves, so a
+          <a href="#wall">bare stone wall</a> suits it well.
+        </p>
+        <p><img src="moss.svg" width="420" height="190" alt="Moss on stone" /></p>
+        <p>
+          On a dry day it folds up and waits. After rain it opens within minutes. Read
+          <a href="#rain">what happens after rain</a> or the <a href="#guide">short guide to finding it</a>.
+        </p>
+        <button id="more">Read more</button>
+        <h2>What lives there</h2>
+        <p>Mites, springtails and <a href="#tardigrades">tardigrades</a> share a patch the size of a coin.</p>
+        <p>They eat <a href="#algae">algae</a>, and each other.</p>
+        <h2>How to look</h2>
+        <p>Bring a <a href="#lens">hand lens</a>, a spray bottle and time.</p>
+        <p>Start with the <a href="#north">north side</a> of a wall. It stays wet for longer.</p>
+        <h2>Keep a record</h2>
+        <p>Draw what you see. A <a href="#sketch">rough sketch</a> beats a photo for noticing things.</p>
+        <p>Note the date, the weather and the <a href="#stone">kind of stone</a>.</p>
+        <h2>Then come back</h2>
+        <p>The same wall looks different <a href="#winter">in winter</a>.</p>
+        <p>Give it a year. <a href="#year">Moss is not in a hurry</a>.</p>
+      </div>
+      <aside>
+        <div class="card">
+          <img src="moss.svg" height="120" alt="" />
+          <p><a href="#a">Five walls to visit</a></p>
+        </div>
+        <div class="card">
+          <p><a href="#b">Ask a botanist</a></p>
+          <p>Every Thursday.</p>
+        </div>
+        <div class="card">
+          <p><a href="#c">Letters</a></p>
+          <p>Readers write about their steps.</p>
+        </div>
+      </aside>
+    </main>
+  </body>
+</html>
