@@ -5,6 +5,7 @@ export default defineConfig({
   test: {
     // Modes run without a DOM. Tests that need one start with `// @vitest-environment jsdom`.
     environment: 'node',
-    include: ['{src,modes,adapters,scripts}/**/*.test.ts'],
+    isolate: false,
+    include: ['{src,modes,adapters,scripts,templates}/**/*.test.ts'],
   },
 });

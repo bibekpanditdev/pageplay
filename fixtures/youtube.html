@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <!-- An invented page with the structure of a video site. Nothing is loaded from the network. -->
+    <meta name="fixture-url" content="https://www.youtube.com/watch?v=fixture" />
+    <title>Paper boats in the rain</title>
+    <style>
+      body {
+        margin: 0;
+        font:
+          14px/1.4 Roboto,
+          Arial,
+          sans-serif;
+        color: #0f0f0f;
+        background: #fff;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      #masthead {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        height: 56px;
+        padding: 0 24px;
+      }
+      #masthead input {
+        width: 420px;
+        padding: 9px 14px;
+        border: 1px solid #ccc;
+        border-radius: 20px;
+        margin: auto;
+      }
+      #columns {
+        display: flex;
+        gap: 24px;
+        padding: 12px 24px;
+      }
+      #primary {
+        width: 800px;
+      }
+      #movie_player {
+        position: relative;
+        height: 450px;
+        background: #000;
+        border-radius: 12px;
+        overflow: hidden;
+      }
+      video {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+      .ytp-chrome-bottom {
+        position: absolute;
+        left: 12px;
+        right: 12px;
+        bottom: 0;
+        height: 48px;
+      }
+      .ytp-progress-bar {
+        height: 5px;
+        background: rgb(255 255 255 / 0.4);
+      }
+      .ytp-progress-bar i {
+        display: block;
+        height: 100%;
+        width: 30%;
+        background: #f03;
+      }
+      .ytp-chrome-bottom button {
+        background: none;
+        border: 0;
+        color: #fff;
+        padding: 10px;
+      }
+      h1 {
+        font-size: 20px;
+        margin: 14px 0 8px;
+      }
+      .actions {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 12px;
+      }
+      .actions button {
+        border: 0;
+        background: #f2f2f2;
+        border-radius: 18px;
+        padding: 9px 16px;
+        font-weight: 500;
+      }
+      .description {
+        background: #f2f2f2;
+        border-radius: 12px;
+        padding: 12px;
+        margin-bottom: 20px;
+      }
+      ytd-comment-view-model {
+        display: block;
+        padding: 4px 0 16px 52px;
+      }
+      ytd-comment-view-model b {
+        font-size: 13px;
+      }
+      #secondary {
+        flex: 1;
+        min-width: 320px;
+      }
+      .item {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+      }
+      .item img {
+        width: 168px;
+        height: 94px;
+        border-radius: 8px;
+        display: block;
+      }
+      .item h3 {
+        font-size: 14px;
+        margin: 0;
+      }
+      ytd-ad-slot-renderer {
+        display: block;
+        height: 90px;
+        margin-bottom: 10px;
+        background: #ffef9f;
+        padding: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="masthead">
+      <b>FakeTube</b><input aria-label="Search" placeholder="Search" /><button>Sign in</button>
+    </div>
+    <div id="columns">
+      <div id="primary">
+        <div id="movie_player" class="html5-video-player">
+          <video muted loop playsinline></video>
+          <div class="ytp-chrome-bottom">
+            <div class="ytp-progress-bar" role="slider" aria-label="Seek"><i></i></div>
+            <button>Play</button><button>Mute</button>
+          </div>
+        </div>
+        <h1>Paper boats in the rain</h1>
+        <div class="actions">
+          <button id="like">Like</button><button>Share</button><button id="subscribe">Subscribe</button>
+        </div>
+        <div class="description">
+          Four paper boats, one gutter and a lot of rain. <a href="#more">Show more</a>
+        </div>
+        <div id="comments">
+          <ytd-comment-view-model
+            ><b>@puddle</b>
+            <p>The blue one had the better line.</p></ytd-comment-view-model
+          >
+          <ytd-comment-view-model
+            ><b>@drizzle</b>
+            <p>I folded one while watching.</p></ytd-comment-view-model
+          >
+          <ytd-comment-view-model
+            ><b>@gutterfan</b>
+            <p>More of the corner at the bakery, please.</p></ytd-comment-view-model
+          >
+          <ytd-comment-view-model
+            ><b>@cloud9</b>
+            <p>Rain sounds from start to end.</p></ytd-comment-view-model
+          >
+        </div>
+      </div>
+      <div id="secondary">
+        <ytd-ad-slot-renderer><a href="/watch?v=ad">Sponsored: umbrellas</a></ytd-ad-slot-renderer>
+      </div>
+    </div>
+    <script>
+      // Thumbnails and the video are drawn here, so the page needs no media files.
+      const secondary = document.querySelector('#secondary');
+      [
+        'Folding a crane',
+        'Storm drains explained',
+        'Ten kinds of puddle',
+        'The slowest race',
+        'Ink that floats',
+      ].forEach((title, i) => {
+        const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="168" height="94"><rect width="168" height="94" fill="hsl(${i * 67 + 200} 45% 45%)"/><circle cx="${40 + i * 20}" cy="52" r="26" fill="hsl(${i * 67 + 20} 80% 70%)"/></svg>`;
+        const item = document.createElement('div');
+        item.className = 'item';
+        const link = document.createElement('a');
+        link.href = '/watch?v=' + i;
+        const img = document.createElement('img');
+        img.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+        link.append(img);
+        const text = document.createElement('a');
+        text.href = '/watch?v=' + i;
+        const h3 = document.createElement('h3');
+        h3.textContent = title;
+        text.append(h3);
+        item.append(link, text);
+        secondary.append(item);
+      });
+
+      const canvas = Object.assign(document.createElement('canvas'), { width: 800, height: 450 });
+      const g = canvas.getContext('2d');
+      const draw = (t) => {
+        g.fillStyle = '#24506e';
+        g.fillRect(0, 0, 800, 450);
+        g.fillStyle = '#3d7ea6';
+        for (let i = 0; i < 9; i++) g.fillRect(((i * 120 + t / 12) % 960) - 120, 250 + (i % 3) * 50, 90, 8);
+        g.fillStyle = '#f4efe2';
+        g.beginPath();
+        const x = 400 + Math.sin(t / 900) * 160,
+          y = 260 + Math.sin(t / 300) * 10;
+        g.moveTo(x - 90, y);
+        g.lineTo(x + 90, y);
+        g.lineTo(x + 50, y + 50);
+        g.lineTo(x - 50, y + 50);
+        g.moveTo(x - 40, y);
+        g.lineTo(x, y - 80);
+        g.lineTo(x + 40, y);
+        g.fill();
+        requestAnimationFrame(draw);
+      };
+      requestAnimationFrame(draw);
+
+      // A quiet kick drum at 120 beats per minute, only inside the video stream.
+      const stream = canvas.captureStream(30);
+      const audio = new AudioContext();
+      const out = audio.createMediaStreamDestination();
+      setInterval(() => {
+        const osc = audio.createOscillator(),
+          gain = audio.createGain(),
+          t = audio.currentTime;
+        osc.frequency.setValueAtTime(110, t);
+        gain.gain.setValueAtTime(0.9, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.18);
+        osc.connect(gain).connect(out);
+        osc.start(t);
+        osc.stop(t + 0.2);
+      }, 500);
+      addEventListener('keydown', () => audio.resume(), { capture: true });
+      stream.addTrack(out.stream.getAudioTracks()[0]);
+      const video = document.querySelector('video');
+      video.srcObject = stream;
+      video.play();
+    </script>
+  </body>
+</html>
