@@ -95,3 +95,26 @@ test('a mode that crashes takes the overlay with it', async ({ page }) => {
   await expect(frame.locator('html')).toHaveAttribute('data-stopped', '');
   await expect(frame.locator('[popover]')).toHaveCount(0);
 });
+
+test('the keyboard and the mouse control the cat', async ({ page }) => {
+  const frame = await play(page, 'article', 'coin-rush');
+  const cat = () =>
+    frame.evaluate(() => {
+      const { player, shots } = window.session.world!;
+      return { x: player.x, y: player.y, vx: player.vx, shots: shots.length };
+    });
+  const start = await cat();
+  await page.keyboard.down('ArrowRight');
+  await expect.poll(async () => (await cat()).x).toBeGreaterThan(start.x + 40);
+  await page.keyboard.up('ArrowRight');
+  await expect.poll(async () => (await cat()).vx).toBe(0);
+
+  await page.keyboard.down('Space');
+  await expect.poll(async () => (await cat()).y).toBeLessThan(start.y - 30);
+  await page.keyboard.up('Space');
+
+  await page.mouse.move(640, 300);
+  await page.mouse.down();
+  await expect.poll(async () => (await cat()).shots).toBeGreaterThan(0);
+  await page.mouse.up();
+});

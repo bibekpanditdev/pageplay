@@ -12,7 +12,7 @@ const session = await Session.start({
   adapters,
   url: new URL(pretend ?? location.href),
   startMode: script?.dataset.mode,
-  openSettings: () => void open('/src/options/index.html'),
+  openSettings: () => void open('/src/options/options.html'),
   onStop: () => document.documentElement.setAttribute('data-stopped', ''),
 });
 // For the browser console and the end-to-end tests.

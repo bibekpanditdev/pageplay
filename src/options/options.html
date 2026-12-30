@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Settings</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main>
+      <h1></h1>
+      <form>
+        <fieldset>
+          <legend>Difficulty</legend>
+          <div class="choices">
+            <label
+              ><input type="radio" name="difficulty" value="easy" /> Easy
+              <small>5 hearts, slower attacks</small></label
+            >
+            <label
+              ><input type="radio" name="difficulty" value="normal" /> Normal <small>3 hearts</small></label
+            >
+            <label
+              ><input type="radio" name="difficulty" value="hard" /> Hard
+              <small>2 hearts, faster attacks</small></label
+            >
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Motion</legend>
+          <div class="choices">
+            <label><input type="radio" name="motion" value="system" /> Same as my system</label>
+            <label
+              ><input type="radio" name="motion" value="reduced" /> Reduced
+              <small>no screen shake, fewer particles</small></label
+            >
+            <label><input type="radio" name="motion" value="full" /> Full</label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Sound</legend>
+          <label><input type="checkbox" name="sound" /> Play sounds</label>
+          <label class="slider"
+            >Volume <input type="range" name="volume" min="0" max="1" step="0.05"
+          /></label>
+        </fieldset>
+
+        <fieldset>
+          <legend>Controls</legend>
+          <p id="keys-help">
+            Choose a key, then press the new one. Backspace leaves it empty. Escape always quits the game, so
+            it cannot be used.
+          </p>
+          <table aria-describedby="keys-help">
+            <tbody></tbody>
+          </table>
+        </fieldset>
+      </form>
+
+      <div class="actions">
+        <button type="button" id="reset">Reset all settings</button>
+        <button type="button" id="clear">Delete best times and ghosts</button>
+      </div>
+      <p role="status"></p>
+      <p>Everything is saved on this device only.</p>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

@@ -1,5 +1,7 @@
 import { APP_ID } from '../config';
 import { AudioBox } from './audio';
+import { type Daily, dailyFor, today } from './daily';
+import { GhostRecorder, type GhostRun, ghostKey, saveGhost } from './ghost';
 import { Input } from './input';
 import { hash } from './math';
 import { HOST_ID, createOverlay } from './overlay';
@@ -8,6 +10,7 @@ import { type Best, type Run, bestKey, isBetter } from './records';
 import { drawWorld, formatTime } from './render';
 import { scan } from './scanner';
 import { type Settings, loadSettings, rulesFor, saveSettings, wantsReducedMotion } from './settings';
+import { saveCard } from './share-card';
 import { load, save } from './storage';
 import { CSS } from './style';
 import type { ModeDefinition, PageInfo, SiteAdapter } from './types';
@@ -47,6 +50,9 @@ export class Session {
   private lastFrame = 0;
   private owed = 0;
   private endWait = 0;
+  private daily: Daily | null = null;
+  private ghost: GhostRun | null = null;
+  private recorder = new GhostRecorder();
 
   static async start(o: SessionOptions): Promise<Session> {
     const settings = await loadSettings();
@@ -123,8 +129,9 @@ export class Session {
     this.o.onStop();
   }
 
-  play(mode: ModeDefinition): void {
+  play(mode: ModeDefinition, daily: Daily | null = null): void {
     const { overlay, page } = this;
+    this.daily = daily;
     this.world?.end();
     this.resetScroll();
     closePanel(overlay.root);
@@ -134,8 +141,8 @@ export class Session {
       mode,
       page,
       view: { x: scrollX, y: scrollY, w: innerWidth, h: innerHeight },
-      rules: rulesFor(this.settings.difficulty),
-      seed: page.seed ^ hash(mode.id),
+      rules: daily ? { ...daily.rules } : rulesFor(this.settings.difficulty),
+      seed: page.seed ^ hash(mode.id) ^ (daily?.seed ?? 0),
       reducedMotion: wantsReducedMotion(this.settings),
       host: {
         sound: (name, pitch) => this.audio.play(name, pitch),
@@ -146,6 +153,11 @@ export class Session {
     });
     this.world = world;
     this.endWait = 1.1;
+    this.recorder = new GhostRecorder();
+    this.ghost = null;
+    void load<GhostRun>(this.ghostKey(mode)).then((ghost) => {
+      if (this.world === world) this.ghost = ghost ?? null;
+    });
     this.guard(() => {
       this.rescan();
       world.start();
@@ -176,7 +188,9 @@ export class Session {
         world.step(STEP, this.input.read(world.view.x, world.view.y));
       }
       this.followPage(world);
-      drawWorld(this.overlay.g, world, null);
+      const p = world.player;
+      this.recorder.record(world.time, p.x, p.y, p.facing);
+      drawWorld(this.overlay.g, world, this.ghost);
       if (world.status === 'playing') return;
       this.endWait -= elapsed;
       if (this.endWait <= 0) void this.finish(world);
@@ -189,6 +203,14 @@ export class Session {
     if (freeCamera) return;
     view.x = scrollX;
     view.y = scrollY;
+  }
+
+  private ghostKey(mode: ModeDefinition): string {
+    return ghostKey(this.daily ? `daily-${this.daily.date}` : mode.id, this.page.seed);
+  }
+
+  private bestKey(mode: ModeDefinition): string {
+    return this.daily ? `daily:${this.daily.date}` : bestKey(mode.id, this.page.host);
   }
 
   private rescan(): void {
@@ -253,9 +275,13 @@ export class Session {
 
   private async showMenu(): Promise<void> {
     const { modes } = this.o;
+    const daily = dailyFor(today(), modes);
     const best = await Promise.all(modes.map((m) => load<Best>(bestKey(m.id, this.page.host))));
+    const dailyBest = daily && (await load<Best>(`daily:${daily.date}`));
     if (this.life.signal.aborted) return;
     this.setState('menu');
+    const bestText = (m: ModeDefinition, b: Best) =>
+      m.record === 'time' ? formatTime(b.time) : b.score.toLocaleString('en');
 
     const entry = (mode: ModeDefinition, i: number) => {
       const suggested = mode.id === this.adapter?.suggests;
@@ -265,23 +291,27 @@ export class Session {
         { type: 'button', className: suggested ? 'mode main' : 'mode', onclick: () => this.play(mode) },
         h('b', {}, mode.name),
         h('span', {}, mode.description),
-        b &&
-          h(
-            'em',
-            {},
-            `Best here: ${mode.record === 'time' ? formatTime(b.time) : b.score.toLocaleString('en')}`,
-          ),
+        b && h('em', {}, `Best here: ${bestText(mode, b)}`),
       );
     };
     const items = modes.map(entry);
     items.sort((a, b) => Number(b.classList.contains('main')) - Number(a.classList.contains('main')));
+    const dailyItem =
+      daily &&
+      h(
+        'button',
+        { type: 'button', className: 'mode wide', onclick: () => this.play(daily.mode, daily) },
+        h('b', {}, `Daily challenge: ${daily.mode.name}`),
+        h('span', {}, `${daily.twists.join(' + ')}. Everyone gets these rules today.`),
+        dailyBest && h('em', {}, `Your best today: ${bestText(daily.mode, dailyBest)}`),
+      );
 
     const k = this.settings.keys;
     const key = (code: string) => h('kbd', {}, keyName(code));
     showPanel(
       this.overlay.root,
       'Choose a mode',
-      h('div', { className: 'list' }, ...items),
+      h('div', { className: 'list' }, ...items, dailyItem),
       h(
         'p',
         { className: 'keys' },
@@ -306,18 +336,21 @@ export class Session {
       maxCombo: world.maxCombo,
       won: world.status === 'won',
     };
-    const key = bestKey(mode.id, this.page.host);
+    const { daily } = this;
+    const key = this.bestKey(mode);
     const best = await load<Best>(key);
     const record = isBetter(mode, run, best);
     if (record) await save(key, { time: run.time, score: run.score } satisfies Best);
+    await saveGhost(this.ghostKey(mode), mode, run, this.recorder.samples);
     if (this.life.signal.aborted) return;
 
+    const where = daily ? 'today' : 'on this site';
     const stat = (name: string, value: string) => h('div', {}, h('dt', {}, name), h('dd', {}, value));
     showPanel(
       this.overlay.root,
       'Result',
       h('h2', {}, run.won ? 'Level complete' : world.loseReason),
-      record && h('p', {}, best ? 'New best on this site!' : 'First record on this site.'),
+      record && h('p', {}, best ? `New best ${where}!` : `First record ${where}.`),
       h(
         'dl',
         {},
@@ -328,7 +361,8 @@ export class Session {
       h(
         'div',
         { className: 'row' },
-        button('Play again', () => this.play(mode), 'main'),
+        button('Play again', () => this.play(mode, daily), 'main'),
+        button('Save image', () => void saveCard(mode, run)),
         button('Choose another mode', () => void this.showMenu()),
       ),
     );

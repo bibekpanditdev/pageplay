@@ -7,7 +7,7 @@ export const CSS = `
 canvas:not(.tab canvas) { pointer-events: none; outline: none; }
 .bar { position: absolute; top: 12px; right: 12px; display: flex; gap: 8px; }
 .panel {
-  position: absolute; inset: 0; margin: auto; width: min(580px, calc(100% - 32px)); height: fit-content;
+  position: absolute; inset: 0; margin: auto; width: min(780px, calc(100% - 32px)); height: fit-content;
   max-height: calc(100% - 32px); display: flex; flex-direction: column;
   font: 15px/1.45 ui-monospace, Menlo, Consolas, monospace; color: #f4efff;
 }
@@ -22,7 +22,8 @@ canvas:not(.tab canvas) { pointer-events: none; outline: none; }
 }
 h2 { margin: 0; font-size: 22px; line-height: 1.25; text-wrap: balance; }
 p { margin: 0; color: #c9c0e6; }
-.list { display: grid; gap: 6px; }
+.list { display: grid; gap: 6px; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); }
+.wide { grid-column: 1 / -1; }
 button {
   font: inherit; color: inherit; background: #2a2347; border: 2px solid transparent; border-radius: 8px;
   padding: 8px 14px; cursor: pointer; text-align: left;
@@ -30,7 +31,7 @@ button {
 button:hover { background: #3a3162; }
 button:focus-visible { outline: none; border-color: #ffd23f; }
 .bar button { background: rgb(23 19 43 / 0.88); font: 700 13px ui-monospace, Menlo, Consolas, monospace; color: #f4efff; }
-.mode { display: grid; gap: 2px; width: 100%; padding: 10px 14px; }
+.mode { display: grid; gap: 2px; align-content: start; width: 100%; padding: 10px 14px; }
 .mode b { font-size: 16px; }
 .mode span { color: #c9c0e6; font-size: 13.5px; }
 .mode em { font-style: normal; color: #ffd23f; font-size: 13px; }

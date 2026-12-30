@@ -1,0 +1,104 @@
+:root {
+  color-scheme: dark;
+  accent-color: #ff9a3c;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #17132b;
+  color: #f4efff;
+  font:
+    16px/1.5 ui-monospace,
+    Menlo,
+    Consolas,
+    monospace;
+}
+main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 64px;
+}
+h1 {
+  margin: 0 0 24px;
+  font-size: 30px;
+  line-height: 1.2;
+}
+fieldset {
+  margin: 0 0 28px;
+  padding: 0;
+  border: 0;
+}
+legend {
+  padding: 0;
+  margin-bottom: 10px;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffd23f;
+}
+label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+}
+.slider input {
+  width: min(280px, 60vw);
+}
+small,
+p {
+  color: #c9c0e6;
+}
+small {
+  font-size: 14px;
+}
+p {
+  margin: 0 0 12px;
+  max-width: 62ch;
+}
+table {
+  border-collapse: collapse;
+}
+th {
+  padding: 4px 28px 4px 0;
+  font-weight: 400;
+  text-align: left;
+}
+td {
+  padding: 4px 8px 4px 0;
+}
+button {
+  padding: 8px 14px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: #2a2347;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+button:hover {
+  background: #3a3162;
+}
+button:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffd23f;
+  outline-offset: 2px;
+}
+td button {
+  min-width: 124px;
+}
+td button.waiting {
+  background: #ff9a3c;
+  color: #17132b;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+[role='status'] {
+  min-height: 1.5em;
+  color: #7bed9f;
+}
