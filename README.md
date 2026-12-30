@@ -4,9 +4,7 @@
 
 Click the icon and the page you are reading becomes a platformer. Text is ground, links are coins, images are blocks you can break, buttons throw you into the air, and the video is the boss. Press Escape and the page is exactly as it was.
 
-<!-- DEMO GIF: record 10 seconds, save it as docs/images/demo.gif and replace this line with ![Demo](docs/images/demo.gif) -->
-
-> _Demo GIF goes here._
+![A cat collects coins on an article, shoots the page to pieces, and beats a video that has an angry face](docs/images/demo.gif)
 
 |                                                                                     |                                                                                   |
 | ----------------------------------------------------------------------------------- | --------------------------------------------------------------------------------- |
@@ -15,7 +13,7 @@ Click the icon and the page you are reading becomes a platformer. Text is ground
 | ![A cat collecting coins on an article](docs/images/coin-rush.png)                  | ![A cat climbing a tower of photo posts](docs/images/instagram-runner.png)        |
 | **Coin Rush.** Every link is a coin. Race against your own ghost.                   | **Instagram Runner.** Climb an endless tower of posts. Stories are portals.       |
 
-The screenshots show the invented test pages from this repository.
+All pictures show the invented test pages from this repository. In the recording, a script is playing.
 
 Also in the box: **Floor is Lava**, where you climb the page before the lava does, and **Site Boss**, a boss built from the site's own icon and colours. A **daily challenge** gives everyone the same rules for the day, without a server.
 
