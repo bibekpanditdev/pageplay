@@ -14,6 +14,7 @@ const COMMENT = 'ytd-comment-view-model, ytd-comment-renderer, #comments [role="
 
 const adapter: SiteAdapter = {
   id: 'youtube',
+  suggests: 'youtube-boss',
 
   matches: (url) => /(^|\.)youtube\.com$/.test(url.hostname),
 

@@ -90,6 +90,8 @@ export function snapshot(el: Element): { image: HTMLCanvasElement | null; color:
     if (part instanceof HTMLImageElement) drawImage(g, part, r, style.objectFit === 'cover');
     else if (part instanceof HTMLCanvasElement && part.width && part.height) {
       g.drawImage(part, r.x, r.y, r.width, r.height);
+    } else if (part instanceof HTMLVideoElement && part.readyState >= 2) {
+      g.drawImage(part, r.x, r.y, r.width, r.height);
     }
   }
   drawWords(g, el);

@@ -143,7 +143,9 @@ export class World implements GameContext {
     }
     for (const [el, e] of this.byElement) {
       if (seen.has(el) || e.detached) continue;
-      const now = e.kind === 'coin' || e.gone ? (this.host.locate?.(el) ?? null) : null;
+      // Coins and bosses still matter while they are scrolled away. The rest is found again when needed.
+      const keep = e.gone || e.kind === 'coin' || e.kind === 'boss';
+      const now = keep ? (this.host.locate?.(el) ?? null) : null;
       // On screen but not in the scan means it was hidden, for example in a closed menu.
       if (!now || (!e.gone && contains(this.view, centerX(now), centerY(now)))) this.remove(e);
       else moveTo(e, now);

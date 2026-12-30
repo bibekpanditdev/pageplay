@@ -25,8 +25,8 @@ export function drawWorld(g: CanvasRenderingContext2D, world: World, ghost: Ghos
   world.renderBackground(g);
   g.restore();
 
-  // Under the level, so that it never hides a coin or the player.
-  drawHud(g, world);
+  const hudBelow = hidesSomething(world);
+  if (hudBelow) drawHud(g, world);
 
   g.save();
   g.translate(dx, dy);
@@ -42,7 +42,16 @@ export function drawWorld(g: CanvasRenderingContext2D, world: World, ghost: Ghos
   drawPlayer(g, world);
   world.particles.draw(g);
   g.restore();
+  if (!hudBelow) drawHud(g, world);
   drawBanner(g, world);
+}
+
+const HUD = { x: 12, y: 12, w: 236, h: 78 };
+
+/** The score box goes behind the level while it would cover the player or a coin. */
+function hidesSomething({ view, player, entities }: World): boolean {
+  const box = { ...HUD, x: HUD.x + view.x, y: HUD.y + view.y };
+  return overlaps(box, player) || entities.some((e) => e.kind === 'coin' && !e.gone && overlaps(box, e));
 }
 
 export function drawEntity(g: CanvasRenderingContext2D, e: Entity, time: number): void {
@@ -223,7 +232,7 @@ function drawHud(g: CanvasRenderingContext2D, world: World): void {
 
   g.fillStyle = 'rgb(23 19 43 / 0.88)';
   g.beginPath();
-  g.roundRect(12, 12, 236, total ? 78 : 56, 8);
+  g.roundRect(HUD.x, HUD.y, HUD.w, total ? HUD.h : 56, 8);
   g.fill();
 
   for (let i = 0; i < p.maxHp; i++) {
