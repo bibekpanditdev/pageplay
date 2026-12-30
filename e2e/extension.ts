@@ -1,11 +1,18 @@
 import { cpSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { type BrowserContext, type Page, test as base, chromium } from '@playwright/test';
+import { type BrowserContext, type Page, test as base, chromium, expect } from '@playwright/test';
 import { APP_ID } from '../src/config';
 
-export { expect } from '@playwright/test';
+export { expect };
 export const HOST = `#${APP_ID}-root`;
+
+/** Waits for the menu and starts its first mode with the keyboard. */
+export async function startFirstMode(page: Page): Promise<void> {
+  await expect(page.locator(HOST)).toHaveAttribute('data-state', 'menu');
+  await page.keyboard.press('Enter');
+  await expect(page.locator(HOST)).toHaveAttribute('data-state', 'playing');
+}
 
 interface Fixtures {
   /** Presses the toolbar icon for the given page. */

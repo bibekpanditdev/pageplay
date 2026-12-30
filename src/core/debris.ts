@@ -23,7 +23,9 @@ interface Piece {
   dv: number;
   color: string;
 }
-interface Cover extends Rect {
+interface Cover {
+  /** The entity itself, so the cover follows when the page layout moves it. */
+  box: Rect;
   color: string;
 }
 
@@ -47,7 +49,7 @@ export class Debris {
     color: string,
     cover: string,
   ): void {
-    this.covers.push({ x: box.x, y: box.y, w: box.w, h: box.h, color: cover });
+    this.covers.push({ box, color: cover });
     const cols = Math.min(8, Math.max(1, Math.round(box.w / 45)));
     const rows = Math.min(6, Math.max(1, Math.round(box.h / 35)));
     const w = box.w / cols;
@@ -80,6 +82,12 @@ export class Debris {
       }
     }
     if (this.pieces.length > MAX_PIECES) this.pieces.splice(0, this.pieces.length - MAX_PIECES);
+  }
+
+  /** Removes the cover of an element that has left the page. */
+  uncover(box: Rect): void {
+    const i = this.covers.findIndex((c) => c.box === box);
+    if (i >= 0) this.covers.splice(i, 1);
   }
 
   /** Sends every piece back to where it came from, then removes the covers. */
@@ -135,9 +143,9 @@ export class Debris {
   }
 
   drawCovers(g: CanvasRenderingContext2D): void {
-    for (const c of this.covers) {
-      g.fillStyle = c.color;
-      g.fillRect(c.x - 1, c.y - 1, c.w + 2, c.h + 2);
+    for (const { box, color } of this.covers) {
+      g.fillStyle = color;
+      g.fillRect(box.x - 1, box.y - 1, box.w + 2, box.h + 2);
     }
   }
 

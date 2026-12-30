@@ -11,3 +11,8 @@ chrome.action.onClicked.addListener(async (tab) => {
     await chrome.action.setTitle({ tabId: tab.id, title: `${APP_NAME} cannot run on this page` });
   }
 });
+
+// Pages cannot open the settings themselves, so the game asks for it.
+chrome.runtime.onMessage.addListener((message) => {
+  if (message === 'open-settings') void chrome.runtime.openOptionsPage();
+});

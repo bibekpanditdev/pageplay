@@ -53,7 +53,7 @@ export function scan(root: Element, area: Rect, adapter?: SiteAdapter, ignore?: 
           if (line.w >= 4 && line.h >= 4) add(el, line, c);
         } else if (c.kind !== 'platform' || box.y >= r.y - 4) {
           // A platform whose top edge is cut off has nothing to stand on.
-          add(el, r, c);
+          add(el, c.role === 'text' ? (intersect(wordsBox(el, box), outer) ?? r) : r, c);
         }
         inText ||= c.role === 'text';
         leaf = c.kind !== 'coin' && c.kind !== 'platform';
@@ -114,6 +114,14 @@ function hasOwnText(el: Element): boolean {
     if (node.nodeType === Node.TEXT_NODE && node.nodeValue && node.nodeValue.trim().length > 1) return true;
   }
   return false;
+}
+
+/** A heading box is as wide as its column. This is only as wide as the words. */
+function wordsBox(el: Element, box: DOMRect): DOMRect {
+  const range = document.createRange();
+  range.selectNodeContents(el);
+  const words = range.getBoundingClientRect?.();
+  return words?.width ? words : box;
 }
 
 function looksLikeCard(el: Element, style: CSSStyleDeclaration): boolean {

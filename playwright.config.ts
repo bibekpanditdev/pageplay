@@ -4,7 +4,7 @@ export const PORT = 5199;
 
 export default defineConfig({
   testDir: 'e2e',
-  timeout: 30_000,
+  timeout: 15_000,
   fullyParallel: true,
   workers: 2,
   reporter: process.env.CI ? 'github' : 'line',

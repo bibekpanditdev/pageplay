@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <title>Playground</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: grid;
+        grid-template-rows: auto 1fr;
+        background: #17132b;
+        color: #f4efff;
+        font:
+          15px/1.4 ui-monospace,
+          Menlo,
+          Consolas,
+          monospace;
+      }
+      form {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px 20px;
+        align-items: center;
+        padding: 10px 16px;
+      }
+      select,
+      button {
+        font: inherit;
+        color: inherit;
+        background: #2a2347;
+        border: 2px solid #4a3f6b;
+        border-radius: 8px;
+        padding: 6px 10px;
+      }
+      select:focus-visible,
+      button:focus-visible {
+        outline: none;
+        border-color: #ffd23f;
+      }
+      output {
+        color: #c9c0e6;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #fff;
+      }
+    </style>
+  </head>
+  <body>
+    <form>
+      <label
+        >Page
+        <select name="page"></select
+      ></label>
+      <label
+        >Mode
+        <select name="mode"></select
+      ></label>
+      <button>Start</button>
+      <a href="/src/options/index.html" target="_blank" style="color: #ffd23f">Settings</a>
+      <output></output>
+    </form>
+    <iframe title="Game page"></iframe>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

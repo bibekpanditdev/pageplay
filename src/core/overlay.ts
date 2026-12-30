@@ -1,5 +1,7 @@
 import { APP_ID } from '../config';
 
+export const HOST_ID = `${APP_ID}-root`;
+
 export interface Overlay {
   host: HTMLElement;
   root: ShadowRoot;
@@ -28,7 +30,7 @@ const HOST_STYLE: Record<string, string> = {
 /** Creates the full-screen canvas. Page CSS cannot reach inside the closed shadow root. */
 export function createOverlay(css: string): Overlay {
   const host = document.createElement('div');
-  host.id = `${APP_ID}-root`;
+  host.id = HOST_ID;
   for (const [k, v] of Object.entries(HOST_STYLE)) host.style.setProperty(k, v, 'important');
 
   const root = host.attachShadow({ mode: 'closed' });
