@@ -208,7 +208,9 @@ const mode: ModeDefinition = {
         if (!b || target === 'player') return;
         if (target === b) {
           game.addScore(10);
-          if (cracks.length < MAX_CRACKS) cracks.push(makeCrack(game, b, x, y));
+          // One crack per spot. Many shots at the same place would only make a tangle.
+          const near = cracks.some((c) => Math.hypot(b.x + c.x * b.w - x, b.y + c.y * b.h - y) < 45);
+          if (!near && cracks.length < MAX_CRACKS) cracks.push(makeCrack(game, b, x, y));
           if (b.hp <= 0) {
             for (const s of game.shots) s.life = 0;
             game.addScore(2000, centerX(b), centerY(b));

@@ -41,15 +41,15 @@ src/background.ts ── chrome.scripting.executeScript ──► src/content.ts
 
 ## What an extension cannot do, and what is built instead
 
-| Wanted                             | Limit                                                                                                                    | Closest working version                                                                                       |
-| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------- |
-| Break the real page into pieces    | An extension cannot copy rendered page pixels to a canvas without a screenshot permission.                               | On a hit, the element's colours, images and words are redrawn on a small canvas, and that is cut into pieces. |
-| Follow the audio beat of any video | Protected (DRM) and cross-origin videos give no samples. `createMediaElementSource` would reroute the sound permanently. | `captureStream()` is used, which leaves playback alone. If it fails or stays silent, a timed pattern is used. |
-| Boss from the favicon's colours    | A favicon on another domain can be shown but its pixels cannot be read.                                                  | The icon is still drawn on the boss. Colours come from the page's own styles.                                 |
-| Endless climb on the real feed     | A feed only grows downwards, and loading more means scrolling the user's account for them.                               | Posts that are on screen become the platforms of an endless tower. The feed is not scrolled.                  |
-| Run on every page                  | Browsers block extensions on `chrome://` pages, the extension stores and the PDF viewer.                                 | The toolbar icon shows `!` and a tooltip that explains it.                                                    |
-| See inside frames                  | `activeTab` covers the top page. Cross-origin frames are closed to it.                                                   | Frames are ignored. This also keeps most ads out of the game.                                                 |
-| Autoplay sound                     | Browsers need a key press or click in the page first.                                                                    | Sound starts with the first key or click in the menu.                                                         |
+| Wanted                             | Limit                                                                                                                    | Closest working version                                                                                                                     |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| Break the real page into pieces    | An extension cannot copy rendered page pixels to a canvas without a screenshot permission.                               | On a hit, the element's colours, images and words are redrawn on a small canvas, and that is cut into pieces.                               |
+| Follow the audio beat of any video | Protected (DRM) and cross-origin videos give no samples. `createMediaElementSource` would reroute the sound permanently. | `captureStream()` is used, and only a copy of its sound is read, so playback goes on. If it fails or stays silent, a timed pattern is used. |
+| Boss from the favicon's colours    | A favicon on another domain can be shown but its pixels cannot be read.                                                  | The icon is still drawn on the boss. Colours come from the page's own styles.                                                               |
+| Endless climb on the real feed     | A feed only grows downwards, and loading more means scrolling the user's account for them.                               | Posts that are on screen become the platforms of an endless tower. The feed is not scrolled.                                                |
+| Run on every page                  | Browsers block extensions on `chrome://` pages, the extension stores and the PDF viewer.                                 | The toolbar icon shows `!` and a tooltip that explains it.                                                                                  |
+| See inside frames                  | `activeTab` covers the top page. Cross-origin frames are closed to it.                                                   | Frames are ignored. This also keeps most ads out of the game.                                                                               |
+| Autoplay sound                     | Browsers need a key press or click in the page first.                                                                    | Sound starts with the first key or click in the menu.                                                                                       |
 
 ## Risks
 
@@ -63,6 +63,8 @@ src/background.ts ── chrome.scripting.executeScript ──► src/content.ts
 
 ## Milestones
 
+All of them are done.
+
 1. Overlay and scanner
 2. Player physics, art, sound
 3. Coin Rush
@@ -73,3 +75,9 @@ src/background.ts ── chrome.scripting.executeScript ──► src/content.ts
 8. Documentation, templates, CI
 
 Each milestone ends with lint, type check, tests, build and a commit.
+
+## Not tested yet
+
+- The live YouTube and Instagram sites. The adapters were built on invented pages with the same structure.
+- Playing in Firefox and Edge. The Firefox build passes Mozilla's linter.
+- The real toolbar click. Browser tests start the game from the background script with a local host permission.

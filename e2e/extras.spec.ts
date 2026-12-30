@@ -58,3 +58,17 @@ test('the result can be saved as an image', async ({ page }) => {
     630,
   ]);
 });
+
+test('the daily challenge starts from the menu with its own rules', async ({ page }) => {
+  await page.goto('/playground/?page=article');
+  const frame = (await (await page.waitForSelector('iframe')).contentFrame())!;
+  await frame.waitForFunction(() => window.session?.state === 'menu');
+  await frame.evaluate(() => window.session['overlay'].root.querySelector<HTMLElement>('.wide')!.click());
+  await frame.waitForFunction(() => window.session.state === 'playing');
+  const [rules, daily] = await frame.evaluate(() => [
+    window.session.world!.rules,
+    window.session['daily']!.rules,
+  ]);
+  expect(rules).toEqual(daily);
+  expect(rules).not.toEqual({ gravity: 1, speed: 1, jump: 1, jumps: 2, danger: 1, hp: 3 });
+});

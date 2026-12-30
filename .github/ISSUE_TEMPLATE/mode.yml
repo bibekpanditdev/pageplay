@@ -1,0 +1,28 @@
+name: Game mode idea
+description: Suggest a mode, or say that you are building one
+labels: [mode]
+body:
+  - type: textarea
+    id: idea
+    attributes:
+      label: What does the player do?
+      description: Two or three sentences are enough.
+    validations:
+      required: true
+  - type: textarea
+    id: end
+    attributes:
+      label: How does the player win and lose?
+    validations:
+      required: true
+  - type: textarea
+    id: page
+    attributes:
+      label: Which parts of the page does it use?
+      placeholder: Images become ..., links become ...
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Building it
+      options:
+        - label: I would like to build this myself

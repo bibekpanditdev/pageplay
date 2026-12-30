@@ -20,7 +20,7 @@ interface Post {
   worn: number;
 }
 
-const CARD_HEIGHT = 74;
+const CARD_HEIGHT = 54;
 const METRE = 40;
 
 const mode: ModeDefinition = {
@@ -79,10 +79,10 @@ const mode: ModeDefinition = {
         const story = game.spawn({
           kind: 'portal',
           role: 'story',
-          x: x + w / 2 - 27,
-          y: nextY - 74,
-          w: 54,
-          h: 54,
+          x: x + w / 2 - 23,
+          y: nextY - 53,
+          w: 46,
+          h: 46,
         });
         const picture = stories[(i / 9) % (stories.length || 1)] ?? null;
         story.draw = (g, e) => drawStory(g, e, picture, game);
@@ -99,7 +99,7 @@ const mode: ModeDefinition = {
         hearts.set(heart, i);
       }
       lastX = x;
-      nextY -= 96 + hard * 40 + game.random() * 24;
+      nextY -= 114 + hard * 32 + game.random() * 22;
     }
     function drawPost(g: CanvasRenderingContext2D, e: Entity, game: GameContext) {
       const post = posts.get(e);
@@ -115,10 +115,10 @@ const mode: ModeDefinition = {
         g.fillRect(frame.x, frame.y, frame.w, frame.h);
       }
       g.globalAlpha = 1;
-      drawHeartShape(g, x + e.w - 20, e.y + 28, liked.has(post.likeId));
+      drawHeartShape(g, x + e.w - 20, e.y + 22, liked.has(post.likeId));
       g.fillStyle = '#c9c0e6';
-      g.fillRect(x + e.w - 30, e.y + 46, 20, 4);
-      g.fillRect(x + e.w - 30, e.y + 54, 14, 4);
+      g.fillRect(x + e.w - 30, e.y + 36, 20, 4);
+      g.fillRect(x + e.w - 30, e.y + 43, 14, 4);
       ledge(g, { ...e, x }, { still: '#5ad1ff', sliding: '#c89bff', crumbling: '#ff9a3c' }[post.kind]);
     }
 

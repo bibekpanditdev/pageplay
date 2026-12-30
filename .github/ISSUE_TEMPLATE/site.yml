@@ -1,0 +1,22 @@
+name: Website problem or adapter
+description: A site plays badly, or needs its own adapter
+labels: [adapter]
+body:
+  - type: input
+    id: site
+    attributes:
+      label: Website
+      placeholder: example.com
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong with the level there?
+      description: For example missing coins, or platforms in the wrong place. Remove private content from screenshots.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What should the parts of this site become?
