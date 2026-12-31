@@ -42,7 +42,8 @@ export const test = base.extend<Fixtures, { extension: BrowserContext }>({
       await context.close();
       rmSync(dir, { recursive: true, force: true });
     },
-    { scope: 'worker' },
+    // Opening and closing the browser can be slow on a busy machine. That is not a failed test.
+    { scope: 'worker', timeout: 60_000 },
   ],
   context: async ({ extension }, use) => use(extension),
   page: async ({ extension, baseURL }, use) => {

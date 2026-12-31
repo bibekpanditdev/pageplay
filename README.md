@@ -19,24 +19,38 @@ Also in the box: **Floor is Lava**, where you climb the page before the lava doe
 
 ## Install
 
-There is no store version yet. You need [Node.js](https://nodejs.org) 22.18 or newer.
+PagePlay is not in the Chrome Web Store yet, so installing it takes a few more clicks than usual.
 
-```
-npm install
-npm run build
-```
+**Chrome**
 
-**Chrome or Edge**
+1. **[Download pageplay-chrome.zip](https://github.com/bibekpanditdev/pageplay/releases/latest/download/pageplay-chrome.zip)**. Do not unzip it.
+2. Open `chrome://extensions` and turn on **Developer mode** in the top right corner.
+3. Drag the zip file onto that page.
+4. Click the puzzle piece next to the address bar and pin PagePlay.
 
-1. Open `chrome://extensions` or `edge://extensions`.
-2. Turn on **Developer mode**.
-3. Choose **Load unpacked** and pick the folder `dist/chrome`.
-4. Open any normal page and click the cat, or press `Alt+Shift+P`.
+Now open any normal page and click the cat, or press `Alt+Shift+P`.
 
-**Firefox 140 or newer** (builds and passes Mozilla's linter, but has not been played through yet)
+<details>
+<summary><b>Edge, Brave, or if dragging does not work</b></summary>
 
-1. Open `about:debugging#/runtime/this-firefox`.
-2. Choose **Load Temporary Add-on** and pick `dist/firefox/manifest.json`.
+1. Download the same zip and unzip it into a folder that you will keep. The browser runs the extension from there.
+2. Open `edge://extensions` or `brave://extensions` or `chrome://extensions`, and turn on **Developer mode**.
+3. Choose **Load unpacked** and pick the folder that contains `manifest.json`.
+
+</details>
+
+<details>
+<summary><b>Firefox 140 or newer</b></summary>
+
+This version passes Mozilla's linter, but nobody has played it through yet. Firefox removes it again when you close the browser.
+
+1. [Download pageplay-firefox.zip](https://github.com/bibekpanditdev/pageplay/releases/latest/download/pageplay-firefox.zip) and unzip it.
+2. Open `about:debugging#/runtime/this-firefox`.
+3. Choose **Load Temporary Add-on** and pick `manifest.json` in that folder.
+
+</details>
+
+**To update**, remove the old version and install the new one. This also removes your saved results.
 
 Browsers do not let extensions run on their own pages (`chrome://...`) or in the extension stores. The icon shows a `!` there.
 
@@ -57,7 +71,13 @@ You can change every key except Escape in the settings, along with difficulty, s
 
 ## Make your first mode in 10 minutes
 
-A game mode is one folder. You do not need to load the extension or register anything.
+A game mode is one folder. You do not need to load the extension or register anything. You do need [Node.js](https://nodejs.org) 22.18 or newer and the code:
+
+```
+git clone https://github.com/bibekpanditdev/pageplay.git
+cd pageplay
+npm install
+```
 
 **1. Create it.** This makes a small working game and its test.
 
@@ -133,7 +153,7 @@ What else a mode can do is in [docs/game-modes.md](docs/game-modes.md). To teach
 | `npm run new-mode <name>` | Creates a mode                      |
 | `npm run format`          | Formats all files                   |
 
-Before the first `npm run e2e`, run `npx playwright install chromium`.
+To try your own build in the browser, run `npm run build` and load the folder `dist/chrome` with **Load unpacked**. Before the first `npm run e2e`, run `npx playwright install chromium`.
 
 To rename the project, change `APP_NAME` in `src/config.ts`. The name in the documents and in `package.json` is plain text.
 

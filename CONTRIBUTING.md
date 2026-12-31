@@ -69,4 +69,13 @@ People run this on pages where they are signed in. That only works if they can t
 | Every mode | `src/registry.test.ts`       | Node. Picks up your mode by itself.     |
 | Browser    | `e2e/`                       | Chromium, with the real extension build |
 
+## Releasing
+
+For maintainers. This raises the version, and the pushed tag builds the downloads and publishes them as a GitHub release:
+
+```
+npm version minor
+git push --follow-tags
+```
+
 By taking part you agree to the [code of conduct](CODE_OF_CONDUCT.md). Your contribution is published under the [MIT license](LICENSE).

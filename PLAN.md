@@ -80,4 +80,4 @@ Each milestone ends with lint, type check, tests, build and a commit.
 
 - The live YouTube and Instagram sites. The adapters were built on invented pages with the same structure.
 - Playing in Firefox and Edge. The Firefox build passes Mozilla's linter.
-- The real toolbar click. Browser tests start the game from the background script with a local host permission.
+- The keyboard shortcut. The toolbar icon was tried with an unmodified build and its real permission. The automated browser tests use a local host permission instead.
